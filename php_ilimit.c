@@ -73,6 +73,13 @@ ZEND_NAMED_FUNCTION(zend_ilimit_call)
 
     call.zend.info.retval = return_value;
 
+#if PHP_VERSION_ID >= 80000
+    if (args) {
+        call.zend.info.named_params = Z_ARRVAL_P(args);
+    }
+
+    php_ilimit_call(&call);
+#else
     if (args) {
         zend_fcall_info_args(&call.zend.info, args);
     }
@@ -82,6 +89,7 @@ ZEND_NAMED_FUNCTION(zend_ilimit_call)
     if (args) {
         zend_fcall_info_args_clear(&call.zend.info, 1);
     }
+#endif
 } /* }}} */
 
 /* {{{ zend_ilimit_functions[]
